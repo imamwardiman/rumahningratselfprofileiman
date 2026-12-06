@@ -259,7 +259,7 @@ function handleBookingSubmit(event) {
   if (catatan) {
     message += `• *Domisili / Catatan:* ${catatan}\n`;
   }
-  message += `\nMohon info langkah selanjutnya dan klaim *Promo (Gratis Pagar & IPL 2 Tahun)*. Terima kasih!`;
+  message += `\nMohon info langkah selanjutnya dan klaim *Gratis DP & Pagar*. Terima kasih!`;
 
   const waUrl = `https://wa.me/${activeAdminWa}?text=${encodeURIComponent(message)}`;
   window.open(waUrl, "_blank", "noopener,noreferrer");

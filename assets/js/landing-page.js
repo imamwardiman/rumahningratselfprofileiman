@@ -4,10 +4,9 @@
  */
 const DEFAULT_ADMIN_WA = "6287831911321"; // Ganti dengan nomor WhatsApp admin Anda
 
-let activeAdminWa = localStorage.getItem("rn_sampora_wa") || DEFAULT_ADMIN_WA;
+const activeAdminWa = DEFAULT_ADMIN_WA;
 
 document.addEventListener("DOMContentLoaded", () => {
-  updateDisplayedWaNumber();
   renderAksesMudah();
 });
 
@@ -368,41 +367,6 @@ function showToast(msg) {
   }, 3200);
 }
 
-function updateDisplayedWaNumber() {
-  const displayEl = document.getElementById("display-admin-wa");
-  const inputEl = document.getElementById("modal-wa-input");
-  if (displayEl) displayEl.textContent = activeAdminWa;
-  if (inputEl) inputEl.value = activeAdminWa;
-}
-
-function toggleWaModal(show) {
-  const modal = document.getElementById("wa-settings-modal");
-  if (show) {
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-  } else {
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-  }
-}
-
-function saveAdminWaNumber() {
-  const rawInput = document.getElementById("modal-wa-input").value.trim();
-  let cleaned = rawInput.replace(/\D/g, "");
-  if (cleaned.startsWith("0")) {
-    cleaned = "62" + cleaned.substring(1);
-  }
-  if (cleaned.length < 10) {
-    showToast("Nomor WhatsApp tidak valid. Gunakan format 628xxx.");
-    return;
-  }
-  activeAdminWa = cleaned;
-  localStorage.setItem("rn_sampora_wa", activeAdminWa);
-  updateDisplayedWaNumber();
-  toggleWaModal(false);
-  showToast("Nomor WhatsApp Admin berhasil diperbarui!");
-}
-
 function switchPaymentTab(tabName) {
   const tabs = ["subsidi", "komersil", "cash"];
   tabs.forEach((tab) => {
@@ -445,7 +409,7 @@ function handleBookingSubmit(event) {
   if (catatan) {
     message += `• *Domisili / Catatan:* ${catatan}\n`;
   }
-  message += `\nMohon info langkah selanjutnya dan klaim *Gratis DP & Pagar*. Terima kasih!`;
+  message += `\nMohon info langkah selanjutnya dan klaim *Gratis DP, Pagar & Garansi 1 Tahun*. Terima kasih!`;
 
   const waUrl = `https://wa.me/${activeAdminWa}?text=${encodeURIComponent(message)}`;
   window.open(waUrl, "_blank", "noopener,noreferrer");
